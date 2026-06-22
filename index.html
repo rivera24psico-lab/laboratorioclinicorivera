@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Laboratorio Clínico Rivera — Sistema de Reportaje</title>
+  <link rel="stylesheet" href="css/styles.css" />
+</head>
+<body>
+  <!-- ====== Barra superior ====== -->
+  <header class="topbar no-print">
+    <div class="brand">
+      <div class="logo">LCR</div>
+      <div>
+        <h1>Laboratorio Clínico Rivera</h1>
+        <span class="subtitle">Sistema de Reportaje de Resultados</span>
+      </div>
+    </div>
+    <nav class="tabs">
+      <button class="tab active" data-view="dashboard">Inicio</button>
+      <button class="tab" data-view="nuevo">Nuevo Reporte</button>
+      <button class="tab" data-view="historial">Historial</button>
+      <button class="tab" data-view="catalogo">Catálogo</button>
+    </nav>
+  </header>
+
+  <main class="container">
+    <!-- ====== Dashboard ====== -->
+    <section id="view-dashboard" class="view active">
+      <div class="cards">
+        <div class="card stat"><span class="num" id="stat-reportes">0</span><span class="lbl">Reportes emitidos</span></div>
+        <div class="card stat"><span class="num" id="stat-pacientes">0</span><span class="lbl">Pacientes registrados</span></div>
+        <div class="card stat"><span class="num" id="stat-pendientes">0</span><span class="lbl">Reportes en borrador</span></div>
+        <div class="card stat"><span class="num" id="stat-alertas">0</span><span class="lbl">Resultados fuera de rango</span></div>
+      </div>
+      <div class="card">
+        <h2>Reportes recientes</h2>
+        <table class="data-table" id="tabla-recientes">
+          <thead><tr><th>Folio</th><th>Paciente</th><th>Fecha</th><th>Estado</th><th></th></tr></thead>
+          <tbody></tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- ====== Nuevo / Editar reporte ====== -->
+    <section id="view-nuevo" class="view">
+      <form id="form-reporte" autocomplete="off">
+        <input type="hidden" id="reporte-id" />
+        <div class="card">
+          <h2>Datos del paciente</h2>
+          <div class="grid">
+            <label>Nombre completo *<input type="text" id="p-nombre" required /></label>
+            <label>Documento / ID<input type="text" id="p-documento" /></label>
+            <label>Edad<input type="number" id="p-edad" min="0" max="130" /></label>
+            <label>Sexo
+              <select id="p-sexo"><option value="">—</option><option>Femenino</option><option>Masculino</option><option>Otro</option></select>
+            </label>
+            <label>Médico solicitante<input type="text" id="p-medico" /></label>
+            <label>Fecha de toma de muestra<input type="date" id="p-fecha" /></label>
+          </div>
+        </div>
+
+        <div class="card">
+          <div class="row-between">
+            <h2>Exámenes y resultados</h2>
+            <div class="add-controls">
+              <select id="catalogo-select"></select>
+              <button type="button" class="btn" id="btn-add-catalogo">Agregar del catálogo</button>
+              <button type="button" class="btn ghost" id="btn-add-vacio">Fila vacía</button>
+            </div>
+          </div>
+          <table class="data-table" id="tabla-examenes">
+            <thead><tr><th>Examen</th><th>Resultado</th><th>Unidad</th><th>Valor de referencia</th><th>Estado</th><th></th></tr></thead>
+            <tbody></tbody>
+          </table>
+          <p class="hint">El estado (Normal / Alto / Bajo) se calcula automáticamente cuando el valor de referencia tiene el formato <code>min-max</code>.</p>
+        </div>
+
+        <div class="card">
+          <h2>Observaciones</h2>
+          <textarea id="p-observaciones" rows="3" placeholder="Notas, comentarios del analista, recomendaciones..."></textarea>
+        </div>
+
+        <div class="actions no-print">
+          <button type="button" class="btn ghost" id="btn-guardar-borrador">Guardar borrador</button>
+          <button type="submit" class="btn primary">Emitir y firmar reporte</button>
+        </div>
+      </form>
+    </section>
+
+    <!-- ====== Historial ====== -->
+    <section id="view-historial" class="view">
+      <div class="card">
+        <div class="row-between">
+          <h2>Historial de reportes</h2>
+          <input type="search" id="buscar" placeholder="Buscar por folio, paciente o documento..." />
+        </div>
+        <table class="data-table" id="tabla-historial">
+          <thead><tr><th>Folio</th><th>Paciente</th><th>Documento</th><th>Fecha</th><th>Estado</th><th>Acciones</th></tr></thead>
+          <tbody></tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- ====== Catálogo de exámenes ====== -->
+    <section id="view-catalogo" class="view">
+      <div class="card">
+        <h2>Catálogo de exámenes</h2>
+        <form id="form-catalogo" class="grid">
+          <label>Nombre del examen *<input type="text" id="c-nombre" required /></label>
+          <label>Unidad<input type="text" id="c-unidad" placeholder="mg/dL, g/L..." /></label>
+          <label>Valor de referencia<input type="text" id="c-ref" placeholder="70-110" /></label>
+          <label class="self-end"><button type="submit" class="btn primary">Agregar al catálogo</button></label>
+        </form>
+        <table class="data-table" id="tabla-catalogo">
+          <thead><tr><th>Examen</th><th>Unidad</th><th>Referencia</th><th></th></tr></thead>
+          <tbody></tbody>
+        </table>
+      </div>
+    </section>
+  </main>
+
+  <!-- ====== Vista de impresión del reporte ====== -->
+  <div id="print-area" class="print-only"></div>
+
+  <script src="js/storage.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>
